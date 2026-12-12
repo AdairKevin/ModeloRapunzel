@@ -136,3 +136,87 @@
     background-position: 40px 0;
   }
 }
+
+/* ===== PASE (boletos digitales): linterna de papel encendida. Solo aparece cuando el link trae ?id=CODIGO ===== */
+.pase[hidden],
+.pase:not([data-estado="listo"]) .pase-reservado {
+  display: none;
+}
+.pase {
+  width: min(100% - 2.5rem, 260px);
+  margin: 3rem auto 4rem;
+  text-align: center;
+}
+.pase * {
+  box-sizing: border-box;
+}
+.pase p {
+  margin: 0;
+  padding: 0;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.pase .pase-nombre {
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.pase-tarjeta {
+  position: relative;
+  padding: 3rem 1.6rem 3.2rem;
+  background: linear-gradient(180deg, #fff4cf, #ffd88a 55%, #f9ad4f);
+  border-radius: 34px 34px 52px 52px;
+  box-shadow:
+    0 0 26px 8px rgba(255, 170, 60, 0.5),
+    0 0 70px 20px rgba(255, 150, 50, 0.25);
+}
+/* Aro de arriba y base de la linterna */
+.pase-tarjeta::before,
+.pase-tarjeta::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -13px;
+  width: 46%;
+  height: 16px;
+  translate: -50% 0;
+  border-radius: 6px;
+  background: #7a3b12;
+}
+.pase-tarjeta::after {
+  top: auto;
+  bottom: -12px;
+  width: 34%;
+}
+.pase .pase-titulo {
+  font-family: var(--t-font-script);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #70418a;
+}
+.pase .pase-reservado {
+  margin-top: 1rem;
+  font-family: var(--t-font-texto);
+  font-size: 1.1rem;
+  color: var(--t-texto);
+}
+.pase .pase-nombre {
+  margin-top: 0.2rem;
+  font-family: var(--t-font-titulo);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: #3c2a49;
+}
+.pase .pase-lugares {
+  margin-top: 1rem;
+  font-family: var(--t-font-texto);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #3c2a49;
+}
+/* Con el pase la hoja crece y su orilla quemada se estira: el fondo siguiente sube más para no dejar hueco */
+.section-galeria:has(.pase:not([hidden])) + .section-message {
+  margin-top: -120px;
+  padding-top: calc(3rem + 70px);
+}

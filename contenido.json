@@ -144,6 +144,11 @@
     "titulo": "Mesa de regalos",
     "texto": "La presencia de nuestros distinguidos invitados es el mayor honor. Si desean ofrecer un presente, será recibido con aprecio."
   },
+  "boletos": {
+    "evento": "DEMO",
+    "titulo": "Pase al reino",
+    "reservado": "Reservado para"
+  },
   "confirmacion": {
     "frase": "Los mejores momentos de la vida <br />merecen ser compartidos",
     "destacado": "¡Gracias por acompañarnos!",
